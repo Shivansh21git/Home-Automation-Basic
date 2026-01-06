@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/style.css">
+    <title>Home-Automation</title>
+</head>
+<body>
+    <h1 class="main-title">Home Automation Example</h1>
+    
+    
+    <img id="homeImage" src="asset/off.png" alt="Home Automation Diagram" style="display: block; margin: 0 auto; max-width: 80%; height: auto;">
+    
+    <div class="toggle-container">
+        <label class="toggle-switch">
+        <input type="checkbox" id="toggle-button">
+        <span class="toggle-slider"></span>
+        <h3 id="toggle-text">OFF</h3>
+
+    </label>
+    </div>
+
+
+ 
+<script type="module">
+
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+  import { getDatabase, ref, onValue, set }
+    from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
+
+ const firebaseConfig = {
+    apiKey: "AIzaSyBL-p3eNc_7fE81PmE5v43UzbhbnQ9aUwM",
+    authDomain: "fir-82b8f.firebaseapp.com",
+    databaseURL: "https://fir-82b8f-default-rtdb.firebaseio.com",
+    projectId: "fir-82b8f",
+    storageBucket: "fir-82b8f.firebasestorage.app",
+    messagingSenderId: "442437380029",
+    appId: "1:442437380029:web:e6ed08eb4b3d9e8eb354d4",
+    measurementId: "G-H6GGFGXMK8"
+  };
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  
+  let val = false; // Declare and initialize val
+  const toggleBtn = document.getElementById('toggle-button');
+  const homeImage = document.getElementById('homeImage');
+  const toggleText = document.getElementById('toggle-text');
+
+
+
+  // Write data when toggle button changes
+  toggleBtn.addEventListener('change', function() {
+     val = this.checked;
+     set(ref(db, "bulb"), val);
+     homeImage.src = val ? 'asset/on.png' : 'asset/off.png';
+     toggleText.textContent = val ? 'ON' : 'OFF';
+     console.log("Updated Firebase with:", val);
+  });
+</script>
+
+</body>
+</html>
